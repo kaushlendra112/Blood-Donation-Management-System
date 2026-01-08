@@ -1,0 +1,90 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f6f9;
+}
+
+.header {
+  background: #c62828;
+  color: white;
+  padding: 15px;
+  text-align: center;
+}
+
+.container {
+  display: flex;
+}
+
+.sidebar {
+  width: 220px;
+  background: #333;
+  min-height: 100vh;
+  padding: 10px;
+}
+
+.sidebar button {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 10px;
+  background: #444;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.sidebar button:hover {
+  background: #c62828;
+}
+
+.content {
+  flex: 1;
+  padding: 20px;
+}
+
+.section {
+  background: white;
+  padding: 20px;
+  border-radius: 5px;
+}
+
+.hidden {
+  display: none;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+th, td {
+  border: 1px solid #ddd;
+  padding: 10px;
+  text-align: center;
+}
+
+th {
+  background: #c62828;
+  color: white;
+}
+
+input[type="number"] {
+  width: 60px;
+}
+
+button.approve {
+  background: green;
+  color: white;
+  border: none;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+button.approve:disabled {
+  background: gray;
+}
+
+select {
+  padding: 6px;
+  margin-bottom: 10px;
+}

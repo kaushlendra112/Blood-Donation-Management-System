@@ -1,0 +1,87 @@
+create database blooddonationmanagement;
+use blooddonationmanagement;
+
+CREATE TABLE inventory (
+  blood_group VARCHAR(5) PRIMARY KEY,
+  units INT NOT NULL
+);
+
+INSERT INTO inventory VALUES
+('A+',10),('A-',5),('B+',8),('O+',12),('AB+',4);
+
+CREATE TABLE donors (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100),
+  age INT not null,
+  blood_group VARCHAR(5),
+  contact VARCHAR(15),
+  city varchar(30)
+);
+
+INSERT INTO donors (name, age, blood_group, contact, city) VALUES
+('Rahul Sharma', 25, 'A+', '9876543210', 'Delhi'),
+('Amit Verma', 30, 'B+', '9123456789', 'Lucknow'),
+('Sneha Gupta', 22, 'O+', '9012345678', 'Kanpur'),
+('Neha Singh', 28, 'AB+', '9988776655', 'Varanasi'),
+('Rohit Mishra', 35, 'A-', '8899776655', 'Prayagraj'),
+('Pooja Patel', 26, 'B-', '9345678123', 'Ahmedabad'),
+('Ankit Yadav', 31, 'O-', '9456123789', 'Jaipur'),
+('Kavita Joshi', 24, 'A+', '9785612340', 'Bhopal'),
+('Suresh Kumar', 40, 'AB-', '9812345670', 'Patna'),
+('Ritu Malhotra', 29, 'O+', '9900123456', 'Chandigarh');
+
+select * from donors;
+
+CREATE TABLE requests (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  patient_name VARCHAR(100),
+  blood_group VARCHAR(5),
+  units INT,
+  contact VARCHAR(15),
+  city varchar(30),
+  hospital_name varchar(100),
+  status ENUM('Pending','Approved') DEFAULT 'Pending'
+);
+
+INSERT INTO requests (patient_name, blood_group, units, contact, city, hospital_name, status) VALUES
+('Aarav Singh', 'A+', 2, '9876501234', 'Delhi', 'AIIMS Delhi', 'Pending'),
+('Ramesh Patel', 'B+', 1, '9123409876', 'Ahmedabad', 'Civil Hospital', 'Pending'),
+('Pankaj Verma', 'O+', 3, '9012398765', 'Kanpur', 'Regency Hospital', 'Pending'),
+('Sunita Devi', 'AB+', 2, '9988701234', 'Patna', 'Paras Hospital', 'Pending'),
+('Mohit Sharma', 'A-', 1, '8899001122', 'Jaipur', 'Fortis Hospital', 'Pending'),
+('Anjali Gupta', 'B-', 2, '9345609871', 'Bhopal', 'Chirayu Hospital', 'Pending'),
+('Vikas Yadav', 'O-', 1, '9456102345', 'Lucknow', 'Medanta Hospital', 'Pending'),
+('Rohini Mehta', 'AB-', 2, '9812309876', 'Mumbai', 'Lilavati Hospital', 'Pending'),
+('Deepak Kumar', 'A+', 1, '9900109876', 'Chandigarh', 'PGIMER', 'Pending'),
+('Nisha Agarwal', 'O+', 3, '9765401234', 'Indore', 'Apollo Hospital', 'Pending');
+
+select * from requests;
+
+create table user (
+	name varchar(50),
+    email varchar(80)
+);
+
+INSERT INTO user (name, email) VALUES
+('Rahul Sharma', 'rahul.sharma@gmail.com'),
+('Amit Verma', 'amit.verma@yahoo.com'),
+('Sneha Gupta', 'sneha.gupta@gmail.com'),
+('Neha Singh', 'neha.singh@outlook.com'),
+('Rohit Mishra', 'rohit.mishra@gmail.com'),
+('Pooja Patel', 'pooja.patel@gmail.com'),
+('Ankit Yadav', 'ankit.yadav@yahoo.com'),
+('Kavita Joshi', 'kavita.joshi@gmail.com'),
+('Suresh Kumar', 'suresh.kumar@outlook.com'),
+('Ritu Malhotra', 'ritu.malhotra@gmail.com');
+
+create table admin(
+	name varchar(50),
+    password varchar(20)
+);
+
+INSERT INTO admin (name, password) VALUES
+('Admin1', 'admin123'),
+('Admin2', 'admin@2024'),
+('SuperAdmin', 'super123'),
+('BloodBankAdmin', 'blood@admin'),
+('HospitalAdmin', 'hospital@123');

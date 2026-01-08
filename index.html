@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Blood Donation Management System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <h1>Blood Donation Management</h1>
+        <p class="tag">Donate. Connect. Save Lives.</p>
+      </div>
+
+      <div class="login-control">
+        <label class="radio-inline">
+          <input type="radio" name="loginType" value="user" id="radioUser" checked />
+          <span>Login as User</span>
+        </label>
+        <label class="radio-inline">
+          <input type="radio" name="loginType" value="admin" id="radioAdmin" />
+          <span>Login as Admin</span>
+        </label>
+        <button id="openLoginBtn" class="btn-primary">Login</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-inner container">
+        <div class="hero-left">
+          <h2>Donate blood — give someone a second chance</h2>
+          <p>
+            Join our community of lifesavers. Register to find donation camps near you,
+            request blood for patients, or manage donor lists if you're an admin.
+          </p>
+
+          <div class="hero-cta">
+            <button class="btn-primary" id="openLoginBtn2">Get Started — Login</button>
+            <a class="btn-ghost" href="#about">Learn More</a>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <!-- Unsplash dynamic image for donation/blood related imagery -->
+          <img src="https://images.unsplash.com/photo-1615461066159-fea0960485d5?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8Ymxvb2QlMjBkb25hdGlvbnxlbnwwfHwwfHx8MA%3D%3D" alt="Blood donation" />
+        </div>
+      </div>
+    </section>
+
+    <section class="features container" id="about">
+      <h3>What we provide</h3>
+      <div class="feature-grid">
+        <article>
+          <h4>Find Donors</h4>
+          <p>Search registered donors by blood group and location — fast and secure.</p>
+        </article>
+
+        <article>
+          <h4>Request Blood</h4>
+          <p>Submit an urgent blood request and notify nearby donors & hospitals.</p>
+        </article>
+
+        <article>
+          <h4>Admin Dashboard</h4>
+          <p>Manage donation drives, donor verification, and blood stock details.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Login Modal -->
+  <div id="loginModal" class="modal" aria-hidden="true">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+      <button class="modal-close" id="closeModal" title="Close">&times;</button>
+      <h2 id="loginTitle">Login</h2>
+
+      <p class="modal-sub">Please enter credentials to continue</p>
+
+      <!-- Two forms: user & admin. We toggle visibility based on selected radio -->
+      <form id="userForm" class="modal-form">
+        <label>
+          Name
+          <input type="text" id="user_name" name="name" required placeholder="Your full name" />
+        </label>
+
+        <label>
+          Email
+          <input type="email" id="user_email" name="email" required placeholder="you@example.com" />
+        </label>
+
+        <div class="form-row">
+          <button type="submit" class="btn-primary">Login as User</button>
+        </div>
+      </form>
+
+      <form id="adminForm" class="modal-form hidden">
+        <label>
+          Admin Name
+          <input type="text" id="admin_name" name="name" required placeholder="Admin name" />
+        </label>
+
+        <label>
+          Password
+          <input type="password" id="admin_password" name="password" required placeholder="Password" />
+        </label>
+
+        <div class="form-row">
+          <button type="submit" class="btn-primary">Login as Admin</button>
+        </div>
+      </form>
+
+      <p id="modalError" class="modal-error" role="alert" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-col">
+        <h4>About</h4>
+        <p>
+          Blood Donation Management System is a light-weight platform designed to connect donors,
+          patients and hospitals. We aim to reduce the time needed to find compatible blood.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <p>Email: support@blooddonate.local</p>
+        <p>Phone: +91-98765-43210</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© Blood Donation Management. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

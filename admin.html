@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin Panel | Blood Donation</title>
+  <link rel="stylesheet" href="./cssFiles/admin.css" />
+</head>
+<body>
+
+<header class="header">
+  <h2>Admin Dashboard</h2>
+</header>
+
+<div class="container">
+
+  <aside class="sidebar">
+    <button onclick="showSection('inventory')">Inventory</button>
+    <button onclick="showSection('donors')">View Donors</button>
+    <button onclick="showSection('requests')">Blood Requests</button>
+  </aside>
+
+  <main class="content">
+
+    <!-- Inventory -->
+    <section id="inventory" class="section">
+      <h3>Blood Inventory</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Blood Group</th>
+            <th>Units</th>
+            <th>Add Units</th>
+          </tr>
+        </thead>
+        <tbody id="inventoryTable"></tbody>
+      </table>
+    </section>
+
+    <!-- Donors -->
+    <section id="donors" class="section hidden">
+      <h3>Blood Donors</h3>
+
+      <select id="bloodFilter" onchange="filterDonors()">
+        <option value="all">All</option>
+        <option>A+</option><option>A-</option>
+        <option>B+</option><option>B-</option>
+        <option>O+</option><option>O-</option>
+        <option>AB+</option><option>AB-</option>
+      </select>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Blood Group</th>
+            <th>Contact</th>
+          </tr>
+        </thead>
+        <tbody id="donorTable"></tbody>
+      </table>
+    </section>
+
+    <!-- Requests -->
+    <section id="requests" class="section hidden">
+      <h3>Blood Requests</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Patient</th>
+            <th>Blood Group</th>
+            <th>Units</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="requestTable"></tbody>
+      </table>
+    </section>
+
+  </main>
+</div>
+
+<script src="./jsFiles/admin.js"></script>
+</body>
+</html>
