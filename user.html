@@ -1,106 +1,245 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <title>User Dashboard | Blood Donation</title>
-  <link rel="stylesheet" href="./cssFiles/user.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>User Dashboard | LifeFlow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="./cssFiles/user.css" />
 </head>
+
 <body>
 
-<header class="header">
-  <h1>User Dashboard</h1>
-  <button onclick="logout()">Logout</button>
-</header>
-
-<nav class="tabs">
-  <button class="tab active" onclick="showSection('donor')">Donor Registration</button>
-  <button class="tab" onclick="showSection('request')">Request Blood</button>
-</nav>
-
-<main>
-  <!-- Donor Registration -->
-  <section id="donor" class="section active">
-    <h2>Donor Registration</h2>
-
-    <form id="donorForm">
-      <input type="text" id="donorName" placeholder="Full Name" required>
-      <input type="number" id="donorAge" placeholder="Age" required>
-
-      <select id="donorBlood" required>
-        <option value="">Select Blood Group</option>
-        <option>A+</option><option>A-</option>
-        <option>B+</option><option>B-</option>
-        <option>AB+</option><option>AB-</option>
-        <option>O+</option><option>O-</option>
-      </select>
-
-      <input type="text" id="donorCity" placeholder="City" required>
-      <input type="tel" id="donorContact" placeholder="Contact Number" required>
-
-      <button type="submit">Register as Donor</button>
-    </form>
-
-    <p id="donorMsg" class="msg"></p>
-  </section>
-
-  <!-- Blood Request -->
-  <section id="request" class="section">
-    <h2>Request for Blood</h2>
-
-    <form id="requestForm">
-      <input type="text" id="patientName" placeholder="Patient Name" required>
-
-      <select id="requestBlood" required>
-        <option value="">Required Blood Group</option>
-        <option>A+</option><option>A-</option>
-        <option>B+</option><option>B-</option>
-        <option>AB+</option><option>AB-</option>
-        <option>O+</option><option>O-</option>
-      </select>
-
-      <input type="number" id="units" placeholder="Units Required" required>
-      <input type="text" id="hospital" placeholder="Hospital Name" required>
-      <input type="text" id="requestCity" placeholder="City" required>
-      <input type="tel" id="requestContact" placeholder="Contact Number" required>
-
-      <button type="submit">Submit Request</button>
-    </form>
-
-    <p id="requestMsg" class="msg"></p>
-  </section>
-</main>
-
-<footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-col">
-        <h4>About</h4>
-        <p>
-          Blood Donation Management System is a light-weight platform designed to connect donors,
-          patients and hospitals. We aim to reduce the time needed to find compatible blood.
-        </p>
-      </div>
-
-      <div class="footer-col">
-        <h4>Contact</h4>
-        <p>Email: support@blooddonate.local</p>
-        <p>Phone: +91-98765-43210</p>
-      </div>
-
-      <div class="footer-col">
-        <h4>Quick Links</h4>
-        <ul>
-          <li><a href="#about">About</a></li>
-          <li><a href="#">Privacy</a></li>
-          <li><a href="#">Terms</a></li>
-        </ul>
-      </div>
+  <!-- ===== TOP BAR ===== -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+      <a class="brand" href="index.html">
+        <span class="brand-icon">🩸</span>
+        <span class="brand-text">LifeFlow</span>
+      </a>
     </div>
-
-    <div class="footer-bottom">
-      <p>© Blood Donation Management. All rights reserved.</p>
+    <div class="topbar-right">
+      <span class="welcome-msg" id="welcomeMsg">Welcome, User</span>
+      <button class="btn-outline btn-sm" onclick="logout()">Logout</button>
     </div>
-  </footer>
+  </header>
 
-<script src="./jsFiles/user.js"></script>
+  <div class="app-layout">
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar" id="sidebar">
+      <nav class="sidebar-nav">
+        <button class="nav-item active" onclick="showSection('donorReg', this)">
+          <span class="nav-icon">🩸</span>
+          <span>Donor Registration</span>
+        </button>
+        <button class="nav-item" onclick="showSection('requestBlood', this)">
+          <span class="nav-icon">🚨</span>
+          <span>Request Blood</span>
+        </button>
+        <button class="nav-item" onclick="showSection('myRequests', this)">
+          <span class="nav-icon">📋</span>
+          <span>My Requests</span>
+        </button>
+        <button class="nav-item" onclick="showSection('findDonors', this)">
+          <span class="nav-icon">🔍</span>
+          <span>Find Donors</span>
+        </button>
+        <button class="nav-item" onclick="showSection('camps', this)">
+          <span class="nav-icon">🏕️</span>
+          <span>Donation Camps</span>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main-content">
+
+      <!-- Donor Registration -->
+      <section id="donorReg" class="section active">
+        <div class="section-card glass-card">
+          <h2>🩸 Donor Registration</h2>
+          <p class="section-desc">Register yourself as a blood donor to help save lives.</p>
+          <form id="donorForm">
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="donorName">Full Name</label>
+                <input type="text" id="donorName" placeholder="Your full name" required />
+              </div>
+              <div class="form-group">
+                <label for="donorAge">Age</label>
+                <input type="number" id="donorAge" placeholder="Age" required min="18" max="65" />
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="donorBlood">Blood Group</label>
+                <select id="donorBlood" required>
+                  <option value="">Select Blood Group</option>
+                  <option>A+</option>
+                  <option>A-</option>
+                  <option>B+</option>
+                  <option>B-</option>
+                  <option>AB+</option>
+                  <option>AB-</option>
+                  <option>O+</option>
+                  <option>O-</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="donorCity">City</label>
+                <input type="text" id="donorCity" placeholder="Your city" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="donorContact">Contact Number</label>
+              <input type="tel" id="donorContact" placeholder="+91-XXXXX-XXXXX" required />
+            </div>
+            <button type="submit" class="btn-primary btn-block">Register as Donor</button>
+          </form>
+          <p id="donorMsg" class="form-msg"></p>
+        </div>
+      </section>
+
+      <!-- Request Blood -->
+      <section id="requestBlood" class="section">
+        <div class="section-card glass-card">
+          <h2>🚨 Request Blood</h2>
+          <p class="section-desc">Submit a blood request for a patient in need.</p>
+          <form id="requestForm">
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="patientName">Patient Name</label>
+                <input type="text" id="patientName" placeholder="Patient's full name" required />
+              </div>
+              <div class="form-group">
+                <label for="requestBloodGroup">Required Blood Group</label>
+                <select id="requestBloodGroup" required>
+                  <option value="">Select Blood Group</option>
+                  <option>A+</option>
+                  <option>A-</option>
+                  <option>B+</option>
+                  <option>B-</option>
+                  <option>AB+</option>
+                  <option>AB-</option>
+                  <option>O+</option>
+                  <option>O-</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="units">Units Required</label>
+                <input type="number" id="units" placeholder="Number of units" required min="1" />
+              </div>
+              <div class="form-group">
+                <label for="urgency">Urgency Level</label>
+                <select id="urgency" required>
+                  <option value="Normal">Normal</option>
+                  <option value="Urgent">Urgent</option>
+                  <option value="Critical">Critical</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="hospital">Hospital Name</label>
+                <input type="text" id="hospital" placeholder="Hospital name" required />
+              </div>
+              <div class="form-group">
+                <label for="requestCity">City</label>
+                <input type="text" id="requestCity" placeholder="City" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="requestContact">Contact Number</label>
+              <input type="tel" id="requestContact" placeholder="+91-XXXXX-XXXXX" required />
+            </div>
+            <button type="submit" class="btn-primary btn-block">Submit Blood Request</button>
+          </form>
+          <p id="requestMsg" class="form-msg"></p>
+        </div>
+      </section>
+
+      <!-- My Requests -->
+      <section id="myRequests" class="section">
+        <div class="section-card glass-card">
+          <h2>📋 My Blood Requests</h2>
+          <p class="section-desc">Track the status of your blood requests.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Patient</th>
+                  <th>Blood Group</th>
+                  <th>Units</th>
+                  <th>Hospital</th>
+                  <th>Urgency</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="myRequestsTable"></tbody>
+            </table>
+          </div>
+          <p id="noRequests" class="empty-msg hidden">You haven't made any requests yet.</p>
+        </div>
+      </section>
+
+      <!-- Find Donors -->
+      <section id="findDonors" class="section">
+        <div class="section-card glass-card">
+          <h2>🔍 Find Donors</h2>
+          <p class="section-desc">Search for blood donors by blood group and city.</p>
+          <div class="search-bar">
+            <select id="searchBlood">
+              <option value="all">All Blood Groups</option>
+              <option>A+</option>
+              <option>A-</option>
+              <option>B+</option>
+              <option>B-</option>
+              <option>AB+</option>
+              <option>AB-</option>
+              <option>O+</option>
+              <option>O-</option>
+            </select>
+            <input type="text" id="searchCity" placeholder="Enter city name..." />
+            <button class="btn-primary" onclick="searchDonors()">Search</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Age</th>
+                  <th>Blood Group</th>
+                  <th>City</th>
+                  <th>Contact</th>
+                </tr>
+              </thead>
+              <tbody id="donorSearchResults"></tbody>
+            </table>
+          </div>
+          <p id="noDonors" class="empty-msg hidden">No donors found for this search.</p>
+        </div>
+      </section>
+
+      <!-- Donation Camps -->
+      <section id="camps" class="section">
+        <div class="section-card glass-card">
+          <h2>🏕️ Upcoming Donation Camps</h2>
+          <p class="section-desc">Find blood donation camps near you.</p>
+          <div class="camps-grid" id="userCampsList"></div>
+          <p id="noCamps" class="empty-msg hidden">No upcoming camps at the moment.</p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="./jsFiles/user.js"></script>
 </body>
+
 </html>

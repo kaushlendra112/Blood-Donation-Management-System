@@ -7,7 +7,7 @@ const router = express.Router();
 router.get("/", (req, res) => {
   db.query("SELECT * FROM inventory", (err, result) => {
     if (err) return res.status(500).json(err);
-    res.json(result);
+    res.json(result.rows);
   });
 });
 
@@ -18,8 +18,8 @@ router.put("/:bloodGroup", (req, res) => {
 
   const sql = `
     UPDATE inventory
-    SET units = units + ?
-    WHERE blood_group = ?
+    SET units = units + $1
+    WHERE blood_group = $2
   `;
 
   db.query(sql, [units, bloodGroup], err => {
